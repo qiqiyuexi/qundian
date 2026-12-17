@@ -1,0 +1,116 @@
+{
+  "enable": {
+    "type": "bool",
+    "default": true,
+    "description": "启用群典",
+    "hint": "关掉后所有指令都不响应"
+  },
+  "keyword_add": {
+    "type": "string",
+    "default": "入典",
+    "description": "收录指令",
+    "hint": "引用一条消息后发「入典 标签」收录，必须带标签；不写标签会被拒绝。多个别名用逗号分隔，例如 入典,收录"
+  },
+  "keyword_random": {
+    "type": "string",
+    "default": "爆典,典来",
+    "description": "随机发一条",
+    "hint": "「爆典」随机发送本会话收录过的一条典，「爆典 标签」只在该标签里随机；多个别名用逗号分隔"
+  },
+  "keyword_delete": {
+    "type": "string",
+    "default": "删除",
+    "description": "引用删除指令",
+    "hint": "引用机器人「爆典」发出的消息，或当初入典的原消息，再发 /删除 即可删除；原消息匹配到多个分类时用 /删除 分类名 指定。多个别名用逗号分隔"
+  },
+  "keyword_recall": {
+    "type": "string",
+    "default": "撤回",
+    "description": "撤回消息指令",
+    "hint": "引用机器人发出的消息，再发 /撤回，只撤回 QQ 消息、不删典。多个别名用逗号分隔"
+  },
+  "keyword_reset": {
+    "type": "string",
+    "default": "重置,初始化,恢复初始",
+    "description": "重置指令（仅管理员）",
+    "hint": "发 /重置 看确认提示；/重置 确认 清空本会话；/重置 全部 确认 清空所有会话。只清群典数据，不动配置/人设/其他插件。多个别名用逗号分隔"
+  },
+  "keyword_tag_rename": {
+    "type": "string",
+    "default": "改分类,改标签",
+    "description": "分类改名指令",
+    "hint": "用法：改分类 旧名 新名；新分类已存在时会提示改用并分类。多个别名用逗号分隔"
+  },
+  "keyword_tag_merge": {
+    "type": "string",
+    "default": "并分类,合并分类",
+    "description": "合并分类指令",
+    "hint": "用法：并分类 目标分类 源分类，把源分类的典并入目标分类；也可以直接发「目标 源合并」。多个别名用逗号分隔"
+  },
+  "keyword_tag_delete": {
+    "type": "string",
+    "default": "删分类,删标签,删除分类",
+    "description": "删除分类指令",
+    "hint": "用法：删分类 名字，删除整个分类里的典。是否仅管理员由 delete_admin_only 决定。多个别名用逗号分隔"
+  },
+  "delete_admin_only": {
+    "type": "bool",
+    "default": false,
+    "description": "只有管理员能删除/撤回典/管理分类",
+    "hint": "关闭时任何人都能发「/删除」「/撤回」和「改分类」「并分类」「删分类」（默认关闭）"
+  },
+  "keyword_help": {
+    "type": "string",
+    "default": "典功能,典帮助,典说明",
+    "description": "用法说明指令",
+    "hint": "发「典功能」列出群典的全部操作；多个别名用逗号分隔"
+  },
+  "keyword_index": {
+    "type": "string",
+    "default": "目录,分类",
+    "description": "分类目录指令",
+    "hint": "发「目录」列出本会话所有分类和各自条数；多个别名用逗号分隔"
+  },
+  "index_max": {
+    "type": "int",
+    "default": 50,
+    "description": "「目录」最多显示多少个分类",
+    "hint": "分类太多时只显示前 N 个，其余折叠"
+  },
+  "blocked_sessions": {
+    "type": "string",
+    "default": "",
+    "description": "不生效的会话",
+    "hint": "留空表示全部会话都生效。要单独关掉某个群，填它的 unified_msg_origin（形如 kafu:GroupMessage:123456），多个用逗号分隔"
+  },
+  "dedup": {
+    "type": "bool",
+    "default": true,
+    "description": "相同内容不重复收录",
+    "hint": "按内容指纹判断，和谁发的、什么时候发无关"
+  },
+  "max_items": {
+    "type": "int",
+    "default": 2000,
+    "description": "单会话最多存多少条",
+    "hint": "到达上限后需要先删再存"
+  },
+  "max_image_mb": {
+    "type": "int",
+    "default": 20,
+    "description": "单张图片大小上限（MB）",
+    "hint": "超过这个大小的图片不下载、不收录"
+  },
+  "render_card": {
+    "type": "bool",
+    "default": true,
+    "description": "入典时渲染聊天截图",
+    "hint": "开启后文字/图文消息收录的是「头像 + 昵称 + 气泡」的图片；纯图片消息始终直接保存原图；合并转发仍按原样存"
+  },
+  "card_font": {
+    "type": "string",
+    "default": "wqy-microhei.ttc",
+    "description": "截图字体",
+    "hint": "插件目录下的字体文件名，或系统字体绝对路径；默认用插件自带的文泉驿微米黑"
+  }
+}
